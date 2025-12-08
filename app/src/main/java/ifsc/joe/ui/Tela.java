@@ -1,6 +1,8 @@
 package ifsc.joe.ui;
 
 import ifsc.joe.domain.impl.Aldeao;
+import ifsc.joe.domain.impl.Arqueiro;
+import ifsc.joe.domain.impl.Cavaleiro;
 import ifsc.joe.enums.Direcao;
 
 import javax.swing.*;
@@ -11,6 +13,8 @@ import java.util.Set;
 public class Tela extends JPanel {
 
     private final Set<Aldeao> aldeoes;
+    private final Set<Arqueiro> arqueiros;
+    private final Set<Cavaleiro> cavaleiros;
 
     public Tela() {
 
@@ -18,6 +22,8 @@ public class Tela extends JPanel {
 
         this.setBackground(Color.white);
         this.aldeoes = new HashSet<>();
+        this.arqueiros = new HashSet<>();
+        this.cavaleiros = new HashSet<>();
     }
 
     /**
@@ -32,6 +38,10 @@ public class Tela extends JPanel {
 
         // percorrendo a lista de aldeões e pedindo para cada um se desenhar na tela
         this.aldeoes.forEach(aldeao -> aldeao.desenhar(g, this));
+
+        this.arqueiros.forEach(arque -> arque.desenhar(g, this));
+
+        this.cavaleiros.forEach(cav -> cav.desenhar(g, this));
 
         // liberando o contexto gráfico
         g.dispose();
@@ -50,6 +60,18 @@ public class Tela extends JPanel {
         this.aldeoes.add(a);
     }
 
+    public void criarArqueiro(int x, int y) {
+        Arqueiro arq = new Arqueiro(x, y);
+        arq.desenhar(super.getGraphics(), this);
+        this.arqueiros.add(arq);
+    }
+
+    public void criarCavaleiro(int x, int y) {
+        Cavaleiro cav = new Cavaleiro(x, y);
+        cav.desenhar(super.getGraphics(), this);
+        this.cavaleiros.add(cav);
+    }
+
     /**
      * Atualiza as coordenadas X ou Y de todos os aldeoes
      *
@@ -64,6 +86,16 @@ public class Tela extends JPanel {
         this.repaint();
     }
 
+    public void movimentarArqueiros(Direcao direcao) {
+        this.arqueiros.forEach(arqueiro -> arqueiro.mover(direcao, this.getWidth(), this.getHeight()));
+        this.repaint();
+    }
+
+    public void movimentarCavaleiros(Direcao direcao) {
+        this.cavaleiros.forEach(arqueiro -> arqueiro.mover(direcao, this.getWidth(), this.getHeight()));
+        this.repaint();
+    }
+
     /**
      * Altera o estado do aldeão de atacando para não atacando e vice-versa
      */
@@ -75,6 +107,16 @@ public class Tela extends JPanel {
         this.aldeoes.forEach(Aldeao::atacar);
 
         // Fazendo o JPanel ser redesenhado
+        this.repaint();
+    }
+
+    public void atacarArqueiros() {
+        this.arqueiros.forEach(Arqueiro::atacar);
+        this.repaint();
+    }
+
+    public void atacarCavaleiros() {
+        this.cavaleiros.forEach(Cavaleiro::atacar);
         this.repaint();
     }
 }
